@@ -1,0 +1,52 @@
+{
+  "dataset": "UCI Phishing Websites",
+  "uci_dataset_id": 327,
+  "doi": "10.24432/C51W2X",
+  "n_rows": 11055,
+  "n_features": 30,
+  "feature_names": [
+    "having_ip_address",
+    "url_length",
+    "shortining_service",
+    "having_at_symbol",
+    "double_slash_redirecting",
+    "prefix_suffix",
+    "having_sub_domain",
+    "sslfinal_state",
+    "domain_registration_length",
+    "favicon",
+    "port",
+    "https_token",
+    "request_url",
+    "url_of_anchor",
+    "links_in_tags",
+    "sfh",
+    "submitting_to_email",
+    "abnormal_url",
+    "redirect",
+    "on_mouseover",
+    "rightclick",
+    "popupwindow",
+    "iframe",
+    "age_of_domain",
+    "dnsrecord",
+    "web_traffic",
+    "page_rank",
+    "google_index",
+    "links_pointing_to_page",
+    "statistical_report"
+  ],
+  "original_target_labels": [
+    "-1",
+    "1"
+  ],
+  "class_counts_original_labels": {
+    "-1": 4898,
+    "1": 6157
+  },
+  "missing_values_total": 0,
+  "missing_values_by_column": {},
+  "exact_duplicate_rows": 7843,
+  "duplicate_feature_vectors": 7884,
+  "conflicting_labels_for_identical_feature_vectors": 64
+}

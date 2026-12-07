@@ -1,0 +1,38 @@
+{
+  "split_seed": 42,
+  "group_definition": "identical values across all original features",
+  "overlap_counts": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "splits": {
+    "train": {
+      "rows": 7650,
+      "percentage_total": 69.19945725915875,
+      "phishing_count": 3374,
+      "legitimate_count": 4276,
+      "phishing_percentage": 44.10457516339869,
+      "legitimate_percentage": 55.89542483660131,
+      "unique_feature_vectors": 4049
+    },
+    "validation": {
+      "rows": 1740,
+      "percentage_total": 15.739484396200815,
+      "phishing_count": 758,
+      "legitimate_count": 982,
+      "phishing_percentage": 43.5632183908046,
+      "legitimate_percentage": 56.43678160919541,
+      "unique_feature_vectors": 868
+    },
+    "test": {
+      "rows": 1665,
+      "percentage_total": 15.061058344640434,
+      "phishing_count": 766,
+      "legitimate_count": 899,
+      "phishing_percentage": 46.006006006006004,
+      "legitimate_percentage": 53.993993993993996,
+      "unique_feature_vectors": 868
+    }
+  }
+}
