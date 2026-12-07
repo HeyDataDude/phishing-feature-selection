@@ -98,8 +98,8 @@ def save_feature_importance_figure(importance: pd.DataFrame) -> None:
     seed_42 = importance[importance["seed"] == 42].sort_values("importance")
     fig, ax = plt.subplots(figsize=(9, 8))
     ax.barh(seed_42["feature"], seed_42["importance"], color="black")
-    ax.set_xlabel("Mean decrease in impurity importance")
-    ax.set_title("Random Forest Feature Importance (seed 42)")
+    ax.set_xlabel("Importance")
+    ax.set_title("Feature Importance (seed 42)")
     fig.tight_layout()
     fig.savefig(FIGURES / "feature_importance.png", dpi=200)
     plt.close(fig)
@@ -118,8 +118,8 @@ def save_model_comparison(summary: pd.DataFrame) -> None:
         ax.bar(x + offset, values, width, label=label)
     ax.set_xticks(x, [label for _, label in metrics])
     ax.set_ylim(0, 1)
-    ax.set_ylabel("Mean test score")
-    ax.set_title("Mean Test Performance Across Five Seeds")
+    ax.set_ylabel("Mean score")
+    ax.set_title("Model Performance on Test Set")
     ax.legend()
     fig.tight_layout()
     fig.savefig(FIGURES / "model_comparison.png", dpi=200)
@@ -129,8 +129,8 @@ def save_model_comparison(summary: pd.DataFrame) -> None:
 def save_confusion_matrix_figure(matrix: np.ndarray, filename: str, title: str) -> None:
     fig, ax = plt.subplots(figsize=(5, 5))
     image = ax.imshow(matrix, cmap="Greys")
-    ax.set_xlabel("Predicted label")
-    ax.set_ylabel("True label")
+    ax.set_xlabel("Predicted Label")
+    ax.set_ylabel("True Label")
     ax.set_title(title)
     ax.set_xticks([0, 1], ["Legitimate (0)", "Phishing (1)"])
     ax.set_yticks([0, 1], ["Legitimate (0)", "Phishing (1)"])
@@ -147,15 +147,19 @@ def save_confusion_matrix_figure(matrix: np.ndarray, filename: str, title: str) 
 def main() -> None:
     RESULTS.mkdir(exist_ok=True)
     FIGURES.mkdir(exist_ok=True)
+    print("Loading UCI dataset...")
     dataset = fetch_ucirepo(id=327)
     X = dataset.data.features.copy()
     y_original = dataset.data.targets.iloc[:, 0].copy()
+    print(f"Rows: {len(X)}")
+    print(f"Features: {X.shape[1]}")
     verification = data_verification(X, y_original)
     (RESULTS / "data_summary.json").write_text(json.dumps(verification, indent=2) + "\n")
 
     y = y_original.map({-1: 1, 1: 0}).astype(int)
     groups = pd.factorize(pd.MultiIndex.from_frame(X))[0]
     all_indices = np.arange(len(X))
+    print("\nCreating group-aware split...")
     first_split = GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=SPLIT_SEED)
     train_pos, temporary_pos = next(first_split.split(all_indices, y, groups))
     train_idx, temporary_idx = all_indices[train_pos], all_indices[temporary_pos]
@@ -188,12 +192,16 @@ def main() -> None:
             "unique_feature_vectors": len(vector_sets[name]),
         }
     (RESULTS / "split_diagnostics.json").write_text(json.dumps(split_diagnostics, indent=2) + "\n")
+    print(f"Train: {len(train_idx)}")
+    print(f"Validation: {len(validation_idx)}")
+    print(f"Test: {len(test_idx)}")
 
     metrics_rows = []
     importance_rows = []
     top_rows = []
     confusion_matrices = {}
     for seed in SEEDS:
+        print(f"\nRunning seed {seed}...")
         full_model = make_model(seed)
         full_model.fit(X_train, y_train)
         ranked = pd.DataFrame({"feature": X.columns, "importance": full_model.feature_importances_}).sort_values(
@@ -239,7 +247,9 @@ def main() -> None:
     save_model_comparison(summary)
     save_confusion_matrix_figure(confusion_matrices["all_30"], "confusion_matrix_30_features.png", "Test Confusion Matrix: All 30 Features (seed 42)")
     save_confusion_matrix_figure(confusion_matrices["top_10"], "confusion_matrix_10_features.png", "Test Confusion Matrix: Top 10 Features (seed 42)")
-    print("Experiment complete. Outputs written to results/ and figures/.")
+    print("\nDone.")
+    print("Results saved to results/")
+    print("Figures saved to figures/")
 
 
 if __name__ == "__main__":
