@@ -1,36 +1,37 @@
 # Phishing Feature Selection
 
-## Research Question
+## Question
 
-When the data, split, model, and evaluation stay the same, how much does mean F1 change when a Random Forest uses the 10 highest-ranked features instead of all 30 features?
+On this dataset, how much does average test F1 change when the same Random Forest uses the top 10 features instead of all 30?
 
-## Dataset
+## Data
 
-The data is the UCI Phishing Websites dataset, ID 327, DOI [10.24432/C51W2X](https://doi.org/10.24432/C51W2X). It contains 11,055 rows and 30 features. The script downloads it with `ucimlrepo`; no manual download is needed.
+This project uses the [UCI Phishing Websites dataset](https://doi.org/10.24432/C51W2X), ID 327. It has 11,055 rows and 30 features. The script downloads it when you run the experiment.
 
-## What I Compared
+## Experiment
 
-I compared the same Random Forest using all 30 features and the 10 highest-ranked features. For each seed, I trained the full model first, ranked features using training data only, and then trained the smaller model with the same settings. No hyperparameter tuning is done.
+I compare two Random Forest models:
 
-## Data Split
+- **All 30:** the baseline model.
+- **Top 10:** the same model using the 10 features ranked highest by the full model.
 
-I used `GroupShuffleSplit` with random state 42 for both split steps. Rows with the same 30 feature values stay in one partition. This prevents identical feature vectors from crossing between train, validation, and test. Duplicate rows are kept, including vectors with conflicting labels. The original feature values are preserved; there is no scaling, normalization, imputation, or duplicate removal. The data has no missing values.
+Feature ranking uses training data only. I did not tune the model. Test results do not choose features or settings.
 
-The split is group-aware, not stratified. Since groups cannot be divided, the proportions are approximate:
+I split the data in two steps with `GroupShuffleSplit`. Both steps use random state 42. Rows with the same 30 feature values stay together. Checks found zero matching feature rows across the train, validation, and test sets. Class shares are not forced to match, so the split sizes are close to 70/15/15:
 
-- Train: 7,650 rows (3,374 phishing, 4,276 legitimate)
-- Validation: 1,740 rows (758 phishing, 982 legitimate)
-- Test: 1,665 rows (766 phishing, 899 legitimate)
+| Split | Rows | Phishing | Legitimate |
+|---|---:|---:|---:|
+| Train | 7,650 | 3,374 | 4,276 |
+| Validation | 1,740 | 758 | 982 |
+| Test | 1,665 | 766 | 899 |
 
-There are zero identical-vector overlaps between every pair of partitions. Training is used to fit models and rank features. Validation is for development checks. Test is kept for final evaluation after the procedure is fixed.
+There is no scaling, normalization, or imputation. Duplicate rows are kept, including feature rows with conflicting labels. The data has no missing values. The original labels are `-1` for phishing and `1` for legitimate. In this project, phishing is the positive class: `1` means phishing and `0` means legitimate.
 
-## Model Settings
+Both models use 300 trees, Gini, no depth limit, a minimum split of 2, a minimum leaf size of 1, square-root feature sampling, and bootstrap sampling. They use all CPU cores. The five model seeds are 42, 123, 456, 789, and 2026. I report accuracy, precision, recall, and F1, which combines precision and recall. I also save confusion matrices.
 
-Each Random Forest has 300 trees, uses Gini, has no maximum depth, uses minimum split size 2 and minimum leaf size 1, considers the square root of features at each split, uses bootstrap sampling, and runs on all CPU cores. The model seeds are 42, 123, 456, 789, and 2026.
+## Run the experiment
 
-Original labels are -1 for phishing and 1 for legitimate. For evaluation, phishing is 1 and legitimate is 0. Phishing is the positive class. I report accuracy, precision, recall, F1, and confusion matrices. Test results do not choose features, thresholds, or model settings.
-
-## Running the Project
+From the project folder, create and activate a virtual environment, install the packages, and run the script:
 
 ```bash
 python3 -m venv .venv
@@ -39,38 +40,26 @@ python -m pip install -r requirements.txt
 python src/run_experiment.py
 ```
 
-Keep the virtual environment activated when installing packages and running the script. It creates the result files in `results/` and figures in `figures/`.
+Keep the environment active while installing packages and running the script. It saves files in `results/` and `figures/`.
 
 ## Results
 
-Mean clean test results across the five seeds:
+Mean test scores across the five seeds:
 
-| Features | Accuracy | Precision | Recall | F1 | F1 standard deviation |
+| Features | Accuracy | Precision | Recall | F1 | F1 std. |
 |---|---:|---:|---:|---:|---:|
 | All 30 | 0.956156 | 0.954617 | 0.949869 | 0.952233 | 0.002354 |
 | Top 10 | 0.940781 | 0.935794 | 0.935509 | 0.935603 | 0.004353 |
 
-F1 difference (top 10 minus all 30): **-0.016630**.
+The top-10 model's mean F1 was 0.016630 lower.
 
-## Extra Tests
+## Other checks
 
-- `overfitting_analysis.csv` compares train and validation scores and their F1 gap.
-- The robustness test replaces some test cells with values from shuffled columns at 0%, 5%, 10%, and 20%. It is a synthetic stress test, not a model of real phishing changes. The same corrupted data is used for both feature sets and every seed.
-- Failure files record seed 42 clean test mistakes, predictions, probabilities, feature values, and error counts. They show cases to inspect and do not explain why a mistake happened.
-- Runtime files measure fit time and prediction time. Prediction timing has 10 warm-up calls and 100 timed calls. Runtime depends on the computer, so compare the two conditions only on the recorded machine.
-- `paired_seed_differences.csv` compares both feature sets for each seed. `feature_stability.csv` reports how often each feature appears in the top 10.
-- `environment_info.json` records the operating system, CPU, Python, and package versions. The models run on CPU; no GPU is used.
+- Train and validation scores are saved to check for possible overfitting.
+- The stress test changes some test values using shuffled values. It is artificial; it does not test on new phishing websites.
+- The project saves example errors and measures model fit and prediction time. Prediction timing uses 10 warm-up calls and 100 timed calls. Timing depends on the computer.
+- `results/` also contains the settings, split checks, feature rankings, seed comparisons, and computer details.
 
-These extra analyses are descriptive. They do not change the model or feature selection.
+## Limits
 
-## Repository Files
-
-- `src/run_experiment.py`: loads the data, runs the experiment, and saves outputs.
-- `data/README.md`: dataset source details.
-- `results/`: data and split checks, metrics, feature rankings, additional analyses, and experiment settings.
-- `figures/`: the methodology, performance, feature, robustness, runtime, seed, and confusion matrix figures.
-- `requirements.txt`: pinned package versions.
-
-## Limitations
-
-This UCI dataset is older. Repeated vectors and conflicting labels remain in the data, grouped within one partition. The robustness test is synthetic, and the runtime depends on the machine. Five seeds on one split do not cover all possible models or splits. These results are not proof of production performance against modern phishing attacks.
+This is an older dataset and one data split. Five seeds show changes in model randomness, not results across new datasets. The stress test is artificial, and these results do not show how the models would work on current phishing websites.

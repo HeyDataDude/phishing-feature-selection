@@ -1,7 +1,5 @@
-Dataset: UCI Phishing Websites
+# Dataset
 
-UCI ID: 327
+This project uses the [UCI Phishing Websites dataset](https://doi.org/10.24432/C51W2X), ID 327.
 
-DOI: 10.24432/C51W2X
-
-The script downloads the dataset with `ucimlrepo`, so the raw data is not stored in this repository.
+The script downloads it with `ucimlrepo`. The raw dataset is not stored in this repository.
