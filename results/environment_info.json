@@ -1,0 +1,17 @@
+{
+  "operating_system": "Darwin",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine_architecture": "arm64",
+  "processor": "arm",
+  "logical_cpu_count": 10,
+  "python_version": "3.9.6",
+  "gpu_used": false,
+  "ram": "not automatically detected",
+  "package_versions": {
+    "ucimlrepo": "0.0.7",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.9.4"
+  }
+}

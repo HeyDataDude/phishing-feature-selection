@@ -1,0 +1,9 @@
+category,count
+both models correct,1543
+both models wrong,54
+full correct / top-10 wrong,48
+top-10 correct / full wrong,20
+full-model false negative,38
+full-model false positive,36
+top-10 false negative,54
+top-10 false positive,48

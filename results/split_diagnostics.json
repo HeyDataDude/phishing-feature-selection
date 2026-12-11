@@ -1,11 +1,19 @@
 {
   "split_seed": 42,
   "group_definition": "identical values across all original features",
+  "vector_overlap_counts": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
   "overlap_counts": {
     "train_validation": 0,
     "train_test": 0,
     "validation_test": 0
   },
+  "exact_duplicate_rows": 7843,
+  "duplicate_feature_vectors": 7884,
+  "conflicting_label_vectors": 64,
   "splits": {
     "train": {
       "rows": 7650,

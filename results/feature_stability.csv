@@ -1,0 +1,31 @@
+feature,times_selected_in_top10,selection_percentage,mean_rank_when_selected,mean_importance
+having_sub_domain,5,100.0,4.0,0.060398816260168534
+links_in_tags,5,100.0,5.6,0.044471095361048776
+links_pointing_to_page,5,100.0,8.8,0.01803352780409433
+prefix_suffix,5,100.0,5.4,0.04660690532228393
+request_url,5,100.0,8.0,0.018472867497444784
+sfh,5,100.0,7.2,0.019396925305923057
+sslfinal_state,5,100.0,1.0,0.3111319034618988
+url_of_anchor,5,100.0,2.0,0.24967433262812483
+web_traffic,5,100.0,3.0,0.07605786379244908
+domain_registration_length,4,80.0,10.0,0.01641562257528238
+age_of_domain,1,20.0,10.0,0.01607176716424206
+abnormal_url,0,0.0,not selected,0.004284801603208073
+dnsrecord,0,0.0,not selected,0.012460861456581426
+double_slash_redirecting,0,0.0,not selected,0.0034178605991755317
+favicon,0,0.0,not selected,0.00429247775562815
+google_index,0,0.0,not selected,0.012759703483313877
+having_at_symbol,0,0.0,not selected,0.005858154761428111
+having_ip_address,0,0.0,not selected,0.015285079862180648
+https_token,0,0.0,not selected,0.0055003020986133435
+iframe,0,0.0,not selected,0.0024115236535806757
+on_mouseover,0,0.0,not selected,0.0037325068150375756
+page_rank,0,0.0,not selected,0.011566328941459253
+popupwindow,0,0.0,not selected,0.005560546026486128
+port,0,0.0,not selected,0.0029695617907397956
+redirect,0,0.0,not selected,0.005864188123796801
+rightclick,0,0.0,not selected,0.0014936960253561509
+shortining_service,0,0.0,not selected,0.0054789170091151754
+statistical_report,0,0.0,not selected,0.0052596101491547385
+submitting_to_email,0,0.0,not selected,0.005953810657380547
+url_length,0,0.0,not selected,0.009118442014803435

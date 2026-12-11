@@ -1,0 +1,55 @@
+{
+  "dataset_name": "UCI Phishing Websites",
+  "dataset_id": 327,
+  "dataset_doi": "10.24432/C51W2X",
+  "positive_class": "phishing (1)",
+  "label_mapping": {
+    "-1": 1,
+    "1": 0
+  },
+  "split_method": "GroupShuffleSplit",
+  "split_random_state_first": 42,
+  "split_random_state_second": 42,
+  "intended_split_proportions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "actual_train_rows": 7650,
+  "actual_validation_rows": 1740,
+  "actual_test_rows": 1665,
+  "model_seeds": [
+    42,
+    123,
+    456,
+    789,
+    2026
+  ],
+  "random_forest_hyperparameters": {
+    "n_estimators": 300,
+    "criterion": "gini",
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "n_jobs": -1
+  },
+  "top_k_features": 10,
+  "primary_metric": "F1",
+  "supporting_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "confusion matrix"
+  ],
+  "robustness_seed": 31415,
+  "robustness_corruption_levels": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "runtime_warmup_runs": 10,
+  "runtime_measured_runs": 100
+}
